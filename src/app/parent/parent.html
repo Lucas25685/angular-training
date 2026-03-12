@@ -1,0 +1,10 @@
+<div class="parent">
+  <h2>Parent Component</h2>
+  <p><strong>Message sent to child:</strong> {{ parentMessage }}</p>
+
+  <app-child [message]="parentMessage" (notify)="onNotify($event)"></app-child>
+
+  <div *ngIf="lastNotification" class="notification">
+    <strong>Notification from child:</strong> {{ lastNotification }}
+  </div>
+</div>

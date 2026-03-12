@@ -1,0 +1,93 @@
+.users-container {
+	padding: 12px;
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+.users-list {
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.user-card {
+	background: #ffffff;
+	border: 1px solid #e0e0e0;
+	border-radius: 6px;
+	padding: 12px;
+	width: 400px;
+	box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.user-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	margin-bottom: 8px;
+}
+
+.user-header h3 {
+	margin: 0;
+	font-size: 1.05rem;
+}
+
+.user-city {
+	color: #666;
+	font-size: 0.85rem;
+}
+
+.user-body p {
+	margin: 0;
+	color: #333;
+}
+
+.user-form {
+	margin-bottom: 16px;
+	display: grid;
+	gap: 8px;
+	max-width: 420px;
+}
+
+.user-form .form-row {
+	display: flex;
+	flex-direction: column;
+}
+
+.user-form label {
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+
+.user-form input {
+	padding: 8px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+}
+
+.user-form .error {
+	color: #b00020;
+	font-size: 0.85rem;
+	margin-top: 4px;
+}
+
+.user-form button[disabled] {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.search-row {
+	margin: 12px 0;
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.search-row input {
+	padding: 6px 8px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+}
+
+.experienced-user {
+    font-size: 0.85rem;
+    color: #af4c4c;
+}

@@ -1,0 +1,68 @@
+<div class="users-container">
+    <h2>Créer un utilisateur</h2>
+
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="user-form">
+        <div class="form-row">
+            <label>Nom</label>
+            <input formControlName="name" />
+            @if (f['name'].touched && f['name'].invalid) {
+                <div class="error">
+                    @if (f['name'].errors?.['required']) { <div>Le nom est obligatoire.</div> }
+                </div>
+            }
+        </div>
+
+        <div class="form-row">
+            <label>Email</label>
+            <input formControlName="email" />
+            @if (f['email'].touched && f['email'].invalid) {
+                <div class="error">
+                    @if (f['email'].errors?.['required']) { <div>L'email est obligatoire.</div> }
+                    @if (f['email'].errors?.['email']) { <div>Email invalide.</div> }
+                </div>
+            }
+        </div>
+
+        <div class="form-row">
+            <label>Mot de passe</label>
+            <input type="password" formControlName="password" />
+            @if (f['password'].touched && f['password'].invalid) {
+                <div class="error">
+                    @if (f['password'].errors?.['required']) { <div>Le mot de passe est obligatoire.</div> }
+                    @if (f['password'].errors?.['minlength']) { <div>Le mot de passe doit contenir au moins 8 caractères.</div> }
+                </div>
+            }
+        </div>
+
+        <div class="form-row">
+            <button type="submit" [disabled]="userForm.invalid">Créer</button>
+        </div>
+    </form>
+
+    <h2>Liste des utilisateurs</h2>
+
+    <div class="search-row">
+        <label>Rechercher:</label>
+        <input type="text" placeholder="Recherche par nom" [(ngModel)]="search" />
+    </div>
+
+    @defer (when users$ | async) {
+        <div class="users-list">
+            @for (u of users$ | async | nameFilter: search; track $index; let i = $index) {
+                <div class="user-card">
+                    <div class="user-header">
+                        <h3>{{ u.name }}</h3>
+                        <small class="user-city">{{ u.username }}</small>
+                    </div>
+
+                    <div class="user-body">
+                        <p><strong>Email:</strong> {{ u.email }}</p>
+                        <p><strong>Ville:</strong> {{ u.address.city }}</p>
+                    </div>
+                </div>
+            }
+        </div>
+    } @loading {
+        <div class="loading">Chargement des utilisateurs...</div>
+    }
+</div>
